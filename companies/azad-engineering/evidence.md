@@ -53,7 +53,7 @@ Source: Screener [1]. FY24 to FY26 operating cash flow checked against the annua
 
 | Claim | Evidence | Grade |
 |---|---|---|
-| Order book is not firm | Whole-time director, Q2 FY27 call, p. 13. In May the same director called customer schedules firm. A former general manager put conversion at 60–70% | B + C |
+| Order book is not firm | Whole-time director, Q2 FY27 call, p. 13. In May the same director called customer schedules firm. A former Azad general manager (June 2025 call, before the latest contracts) put conversion at 60–70% | B + C |
 | Quality strong, approvals slow | Former GE Vernova sourcing manager, July 2026 | C, one source |
 | Two Chinese groups hold about 70% of cold-section supply | Same call. CARE separately names Azad among four major global players | C |
 | GE Vernova extension, about $160.7m added, to Dec 2032 | Exchange notice, 21 Dec 2026 | A |
@@ -63,7 +63,7 @@ Source: Screener [1]. FY24 to FY26 operating cash flow checked against the annua
 ## Where experts disagree
 
 - Former GE sourcing manager and former Boeing employee: sticky, trusted supplier. Two former Azad employees: machining alone is not a lasting moat, and margins are near their peak.
-- The approval-speed point rests on one customer. It needs a second.
+- Slow approvals: one usable customer source. A GE Aerospace buyer said the same, but that call is on hold (below). Still worth a second clean source.
 
 ## Corrections to our July 2026 note
 
@@ -74,4 +74,4 @@ Source: Screener [1]. FY24 to FY26 operating cash flow checked against the annua
 
 ## Held for compliance, not used in the brief
 
-Three customer calls: Siemens Energy (July 2026) and GE Aerospace (Aug 2026), where the speaker appears to be a current employee, and Pratt & Whitney India (Aug 2026), where the speaker had only just left, called part of the talk confidential, and recommended a listed company whose board they had joined.
+Four customer calls: Siemens Energy (July 2026) and two GE Aerospace calls (Aug 2026), where the speaker appears to be a current employee (one is labelled former but speaks of the job in the present tense), and Pratt & Whitney India (Aug 2026), where the speaker had only just left, called part of the talk confidential, and recommended a listed company whose board they had joined.

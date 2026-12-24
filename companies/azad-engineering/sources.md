@@ -7,6 +7,7 @@
 5. Earlier results calls (list below)
 6. Exchange notice, managing director's resignation, Dec 2026: https://www.bseindia.com/xml-data/corpfiling/AttachLive/7c8ac001-318a-44ac-b781-3d57fc831f3d.pdf
 7. FY26 annual report: https://azad.in/wp-content/uploads/2026/09/AZAD-AR-2025-26.pdf
+8. Expert call, former Azad general manager, June 2025 (on file, `Expert Transcripts/Azad Engineering`)
 
 ## What was read
 
@@ -27,7 +28,7 @@
 | FY25 annual report: https://www.bseindia.com/xml-data/corpfiling/AttachHis/68cf46ed-84f7-4b8d-8917-7c2f9a5cdcb7.pdf | Searched |
 | FY24 annual report: https://www.bseindia.com/xml-data/corpfiling/AttachHis/f527ae6b-b03f-4358-900e-77b0f32113b7.pdf | Searched |
 | CARE rating note, June 2026: https://www.careratings.com/upload/CompanyFiles/PR/202606120613_Azad_Engineering_Limited.pdf | Full |
-| Expert calls on file: 9 | 6 used, 3 held for compliance |
+| Expert calls on file: 9 | 5 used (4 in `Expert Transcripts/Azad Engineering`, plus GE Vernova), 4 held for compliance |
 | Internal thesis, July 2026 | Main sections |
 
 Not read: IPO prospectus (would cover FY22 and FY23), Q3 FY25 call, broker reports.
