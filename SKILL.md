@@ -1,6 +1,6 @@
 ---
 name: company-thesis
-description: Investment thesis agent for one listed company. Reads five years of annual reports, the last 5 to 10 earnings calls, initiating coverage, expert calls and internal notes, then writes a one-page CIO brief for Slack - why invest, prospects, moats, management, innovation, why the thesis may fail, risks, open questions, next steps and who to meet. Use when the user gives a listed company name and wants a thesis, a CIO brief or a "should we invest" view, says "run the company agent on X", or asks to refresh or post a company brief. Not for a whole sector (use sector-research) or a long Word report (use investment-thesis).
+description: Investment thesis agent for one listed company. Reads five years of annual reports, the last 5 to 10 earnings calls, initiating coverage, expert calls and internal notes, then writes a one-page CIO brief for Slack - why invest, prospects, moats, management, innovation, why the thesis may fail, risks, open questions, next steps and who to meet. Use when the user gives a listed company name and wants a thesis, a CIO brief or a "should we invest" view, says "run the company agent on X", or asks to refresh or post a company brief. Not for a whole sector (use sector-research), a 3 to 4 paragraph CIO thesis or follow-up question (use company-investment-note), or a long Word report (use investment-thesis).
 ---
 
 # Company thesis agent
@@ -9,12 +9,12 @@ Input: one listed company name. Output: a one-page brief the CIO can read in two
 
 Read `references/evidence.md` (what to collect, how to read it, how to grade it) and `references/brief-format.md` (the exact Slack layout) before starting.
 
-Play the roles below yourself, in order. Start parallel agents only if the user asks.
+Play the roles below yourself, in order. For a full investment note, follow `references/house-note-structure.md` (the user's Azad and Groww format), including its reading agents. For a one-page brief, start parallel agents only if the user asks.
 
 ## Before starting
 
 - **Company.** Confirm the exact listed entity and symbol. If a name could mean two companies, ask.
-- **Output folder.** `companies/<company-slug>/` inside this skill's folder, with the same path in the private repo `dheerajhoof9397/company-thesis-agent`. If git is not signed in on this Mac, upload through the user's Chrome at `github.com/dheerajhoof9397/company-thesis-agent/upload/main/companies/<company-slug>`. If the folder exists, this is a refresh: read the last brief first and lead the new one with what changed.
+- **Output folder.** `companies/<company-slug>/` inside this skill's folder, with the same path in the repo `dheerajhoof9397/company-thesis-agent`. That repo is public: never upload expert-call material or internal notes without the user's clear yes. If git is not signed in on this Mac, upload through the user's Chrome at `github.com/dheerajhoof9397/company-thesis-agent/upload/main/companies/<company-slug>`. If the folder exists, this is a refresh: read the last brief first and lead the new one with what changed.
 - **Existing sector work.** This project is separate from `dheerajhoof9397/Sector-intelligence`, but if that repo has `sectors/<sector>/companies/<company-slug>/`, read its claims and financials as a starting point. Never write to that repo.
 
 ## The run
@@ -25,7 +25,7 @@ Play the roles below yourself, in order. Start parallel agents only if the user 
 python3 -I <skill-dir>/scripts/find_company_files.py "<name>" "<other name or symbol>"
 ```
 
-It searches the user's research folders, reads each file's opening page to tell expert calls, annual reports, results calls, broker reports and notes apart, and lists files it could not read. The sorting is a first guess: open anything under "Other", and count a call saved twice once. Scanned files have no text; view their pages as images. Give it every name the company uses, including former names.
+It searches only the files in the GitHub repo `dheerajhoof9397/company-thesis-agent` (folder `Expert Transcripts`). Never read the user's own folders, such as Desktop or Downloads, unless the user attaches a file or names one in the request. If the repo cannot be read, stop and say so. The script reads each file's opening page to tell expert calls, annual reports, results calls, broker reports and notes apart, and lists files it could not read. The sorting is a first guess: open anything under "Other", and count a call saved twice once. Scanned files have no text; view their pages as images. Give it every name the company uses, including former names.
 
 Then collect what is missing, in the order set out in `references/evidence.md`. Save links to `sources.md`; do not fill the repo with PDFs. Finish with the coverage line: annual reports x/5, results calls x/10, coverage reports x, expert calls x, internal notes x. **A missing source is reported, never papered over.**
 

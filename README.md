@@ -21,7 +21,7 @@ It covers one company at a time. Whole industries are a separate project, `Secto
 | [SKILL.md](SKILL.md) | The agent's instructions |
 | [references/evidence.md](references/evidence.md) | What to collect, how to read it, how to grade it |
 | [references/brief-format.md](references/brief-format.md) | The Slack layout and its rules |
-| [scripts/find_company_files.py](scripts/find_company_files.py) | Finds and sorts files already on the Mac |
+| [scripts/find_company_files.py](scripts/find_company_files.py) | Finds and sorts files in this GitHub repo |
 | [scripts/check_brief.py](scripts/check_brief.py) | Checks length, headings and source numbers |
 | [companies/](companies/) | One folder per company |
 

@@ -6,9 +6,9 @@
 |---|---|---|---|
 | Annual reports | Last 5 years | Company investor page, NSE, BSE, or the document list on Screener | A for audited accounts; B for management's commentary |
 | Results calls | Last 10; at least 5 | Same places; prefer the official transcript | B |
-| Initiating coverage | All that can be found | User's folders first, then brokers' public pages. Many are paid: list them, do not work around access | C |
-| Expert calls | All on file | User's folders | C |
-| Internal notes | All on file | User's folders, `Investment Notes`, Google Drive if the user agrees | Our view, not evidence |
+| Initiating coverage | All that can be found | GitHub repo first, then brokers' public pages. Many are paid: list them, do not work around access | C |
+| Expert calls | All on file | GitHub repo | C |
+| Internal notes | All on file | GitHub repo, files the user attaches, Google Drive if the user agrees | Our view, not evidence |
 | Checks | Latest | Credit rating reports, exchange notices, regulator records, shareholding pattern | A or B |
 | Price and valuation | Today | Screener or the exchange, with the date | A for price |
 

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Find and sort research files about one company.
 
-Usage: python3 -I find_company_files.py NAME [OTHER_NAME ...] [--folder DIR ...]
+Usage: python3 -I find_company_files.py NAME [OTHER_NAME ...]
 
-Only the research folders below are searched, never the whole Desktop.
+Only files in the GitHub repo are searched, through a copy kept in CACHE.
+The user's own folders (Desktop, Downloads) are never read.
 Files are sorted by their opening page, because filenames are unreliable.
 Needs pdftotext (brew install poppler); uses textutil for Word files.
 """
@@ -14,12 +15,26 @@ import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
-FOLDERS = ["~/Desktop/Transcripts", "~/Desktop/Expert Transcripts",
-           "~/Desktop/Research Documents", "~/Desktop/Investment Notes"]
+REPO = "https://github.com/dheerajhoof9397/company-thesis-agent.git"
+CACHE = os.path.expanduser("~/.cache/company-thesis-agent")
+FOLDERS = [os.path.join(CACHE, "Expert Transcripts")]
 KINDS = ["Expert call", "Annual report", "Results call", "Broker report", "Internal note", "Other"]
 SKIP = {"node_modules", "venv", "site-packages", "__pycache__", "Online resources"}
 BROKERS = r"jefferies|jpmorgan|j\.p\. ?morgan|kotak|avendus|macquarie|macquerie|motilal|nuvama|ambit|clsa|initiat"
 DATE = re.compile(r"\b\d{1,2} [A-Z][a-z]{2,8},? 20\d\d\b")
+
+
+def refresh():
+    """Bring the copy of the GitHub repo up to date, or stop with the reason."""
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    if os.path.isdir(os.path.join(CACHE, ".git")):
+        cmd = ["git", "-C", CACHE, "pull", "--ff-only", "--quiet"]
+    else:
+        cmd = ["git", "clone", "--depth", "1", "--quiet", REPO, CACHE]
+    done = subprocess.run(cmd, capture_output=True, text=True, env=env)
+    if done.returncode:
+        raise SystemExit("Could not read the GitHub repo, so nothing was searched. "
+                         "Do not use the user's own folders instead.\n" + done.stderr.strip())
 
 
 def read(path):
@@ -61,7 +76,6 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("names", nargs="+")
-    ap.add_argument("--folder", action="append", help="search here instead of the defaults")
     args = ap.parse_args()
 
     parts = [r"[\s_\-.]*".join(re.escape(w) for w in re.split(r"[\s_\-.]+", n.strip()) if w)
@@ -71,9 +85,9 @@ def main():
         ap.error("give at least one company name")
     pattern = re.compile(r"(?<![a-z0-9])(?:" + "|".join(parts) + ")(?![a-z0-9])", re.I)
 
+    refresh()
     paths, missing = [], []
-    for folder in args.folder or FOLDERS:
-        folder = os.path.expanduser(folder)
+    for folder in FOLDERS:
         if not os.path.isdir(folder):
             missing.append(folder)
             continue
